@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Safety Tips — Flood Alert System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Safety Tips</h1>
+    <p>Guidance to help you prepare for and respond to flooding.</p>
+</section>
+
+{% if tips %}
+<ul class="card-list">
+    {% for tip in tips %}
+    <li class="card">
+        <h2>{{ tip.title }}</h2>
+        <p>{{ tip.content|linebreaks }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No safety tips available yet.</p>
+{% endif %}
+{% endblock %}

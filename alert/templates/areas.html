@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Flood Areas — Flood Alert System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Monitored Flood Areas</h1>
+    <p>Areas tracked for flood risk and related alerts.</p>
+</section>
+
+{% if areas %}
+<ul class="card-list">
+    {% for area in areas %}
+    <li class="card">
+        <div class="card-header">
+            <h2>{{ area.name }}</h2>
+            {% if area.risk_level %}
+            <span class="badge badge-{{ area.risk_level|lower }}">{{ area.risk_level }}</span>
+            {% endif %}
+        </div>
+        {% if area.location %}
+        <p class="location">{{ area.location }}</p>
+        {% endif %}
+        {% if area.description %}
+        <p>{{ area.description }}</p>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No flood areas registered yet.</p>
+{% endif %}
+{% endblock %}

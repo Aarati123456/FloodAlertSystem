@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flood Alert System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{% url 'home' %}" class="logo">Flood Alert System</a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' %} class="active"{% endif %}>Home</a>
+                <a href="{% url 'areas' %}"{% if request.resolver_match.url_name == 'areas' %} class="active"{% endif %}>Areas</a>
+                <a href="{% url 'alerts' %}"{% if request.resolver_match.url_name == 'alerts' %} class="active"{% endif %}>Alerts</a>
+                <a href="{% url 'tips' %}"{% if request.resolver_match.url_name == 'tips' %} class="active"{% endif %}>Safety Tips</a>
+                <a href="{% url 'contacts' %}"{% if request.resolver_match.url_name == 'contacts' %} class="active"{% endif %}>Contacts</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Stay informed. Stay safe.</p>
+        </div>
+    </footer>
+</body>
+</html>

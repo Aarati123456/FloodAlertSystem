@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts — Flood Alert System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>All Alerts</h1>
+    <p>Current and historical flood-related notifications.</p>
+</section>
+
+{% if alerts %}
+<ul class="card-list">
+    {% for alert in alerts %}
+    <li class="card">
+        <div class="card-header">
+            <h2>{{ alert.title }}</h2>
+            {% if alert.severity %}
+            <span class="badge badge-{{ alert.severity|lower }}">{{ alert.severity }}</span>
+            {% endif %}
+        </div>
+        <p>{{ alert.message }}</p>
+        <p class="meta">
+            {% if alert.area %}<span>{{ alert.area.name }}</span> · {% endif %}
+            <time datetime="{{ alert.created_at|date:'c' }}">{{ alert.created_at|date:"M j, Y g:i A" }}</time>
+        </p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No alerts have been issued.</p>
+{% endif %}
+{% endblock %}

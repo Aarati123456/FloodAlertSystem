@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Contacts — Flood Alert System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Emergency Contacts</h1>
+    <p>Reach out to these services during a flood emergency.</p>
+</section>
+
+{% if contacts %}
+<ul class="card-list contact-list">
+    {% for contact in contacts %}
+    <li class="card">
+        <h2>{{ contact.name }}</h2>
+        {% if contact.organization %}
+        <p class="organization">{{ contact.organization }}</p>
+        {% endif %}
+        <p class="phone"><a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No emergency contacts listed yet.</p>
+{% endif %}
+{% endblock %}
